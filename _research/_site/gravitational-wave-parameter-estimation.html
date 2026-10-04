@@ -1,0 +1,108 @@
+<h2 id="overview">Overview</h2>
+
+<p>In this study, we aim to constrain the <strong>Equation of State (EoS)</strong> of neutron stars by using data from <strong>Neutron Star-Black Hole (NSBH) mergers</strong>. By leveraging <strong>Bayesian Inference</strong> methods, we analyze how different EoS models influence the tidal properties of neutron stars and their detection in gravitational wave signals.</p>
+
+<p>The core objective is to assess the <strong>tidal deformability</strong> of neutron stars, which is sensitive to the EoS. The analysis of tidal deformability using gravitational waves provides insight into the star’s internal structure and the nuclear matter properties under extreme conditions.</p>
+
+<h3 id="scientific-motivation">Scientific Motivation</h3>
+
+<p>Neutron stars are dense remnants of massive stars, and their EoS plays a crucial role in determining their mass-radius relationship, thermal properties, and other structural details. By observing <strong>tidal deformability</strong> during mergers, we can better understand their internal composition.</p>
+
+\[\Lambda = \frac{2}{3} \frac{c^2}{G} \left( \frac{R}{M} \right) ^5\]
+
+<p>where \(R\) is the radius and \(M\) is the mass of the neutron star.</p>
+
+<hr />
+
+<h2 id="methodology">Methodology</h2>
+
+<h3 id="bayesian-inference-with-bilby">Bayesian Inference with BILBY</h3>
+
+<p>We applied a <strong>Bayesian Inference</strong> framework to estimate the posterior distribution of physical parameters in the NSBH system. Using the <strong>BILBY library</strong>, we incorporated prior knowledge about the binary components and the EoS to explore the system’s properties through simulated gravitational wave data.</p>
+
+<p>Our analysis was based on multiple <strong>gravitational waveform models</strong>:</p>
+<ul>
+  <li><strong>IMRPhenomNSBH</strong> for asymmetric binaries (where \(q &lt; 0.6\))</li>
+  <li><strong>IMRPhenomPv2_NRTidalv2</strong> for symmetric binaries (where \(q \geq 0.6\))</li>
+</ul>
+
+<hr />
+
+<h3 id="tidal-deformability">Tidal Deformability</h3>
+
+<p>We used the <strong>effective tidal deformability</strong> parameter, ( \Lambda_{\text{eff}} ), to quantify the tidal response of the neutron star. This value plays a critical role in distinguishing between <strong>NSBH</strong> and <strong>BNS</strong> (binary neutron star) mergers.</p>
+
+\[\boxed{\Lambda_{\text{eff}} = \frac{(1 + 12q) q^{-4} \Lambda_1 + (q + 12) q^4 \Lambda_2}{(1 + q)^5} \equiv \tilde\Lambda}\]
+
+<p>Where \(\Lambda_1\) and \(\Lambda_2\) are the tidal deformabilities of the individual components, and \(q\) is the mass ratio.</p>
+
+<hr />
+
+<h3 id="evidence-calculations">Evidence Calculations</h3>
+
+<p>For different model EoS, we compared them with the injected EoS (APR4, SLy and DD2) for different detector configurations(\(O5\), \(A\sharp\), \(ECC\)). We marginalized the evidence in different subspaces (\(m_2-\Lambda_2\), \(\tilde\Lambda-\eta\)) to better constraint EoS.</p>
+
+\[\boxed{\mathcal{Z}_{k,2} = \int{dm_2 \int{d\Lambda_2}\ \delta[\Lambda_2 - \Lambda_{k,2}(m_2)] \ p(m_2,\Lambda_2|d_n)}}\]
+
+\[\boxed{\mathcal{Z}_k = \int{d\eta \ \int{d\tilde\Lambda \ \delta[\tilde\Lambda - \tilde\Lambda_k(\mathcal{M,\eta})] \ p(\mathcal{M,\eta},\tilde\Lambda|d_n)}}}\]
+
+<hr />
+
+<h2 id="results">Results</h2>
+
+<h3 id="error-distributions">Error Distributions</h3>
+
+<p>Our Bayesian analysis provided the error distributions of several key parameters, such as the <strong>chirp mass</strong>, <strong>mass ratio</strong>, and <strong>tidal deformability</strong>. The results are shown below:</p>
+
+<p><img src="/assets/images/research/pe/all_err_MCETAlamtSNR_EOS-APR4.png" alt="Relative Error in key parameters" style="width:600px;height:auto" /></p>
+
+<p><em>Figure: The error distributions of key parameters of binary mergers: \(\mathcal{M}\), \(\eta\) and \(\tilde\Lambda\). The error in chirp mass and symmetric mass ratio for the \(O5\) and \(A^\sharp\) detectors are almost similar, which is further improved by the next generation \(ECC\) detector by almost an order of magnitude.</em></p>
+
+<p><img src="/assets/images/research/pe/Lambda_Radius_vs_Mass-ECC.png" alt="Constraining 3 different EoS for 15-parameter NSBH runs for ECC detector configuration." style="width:800px;height:auto" /></p>
+
+<p><em>Figure: Constraining 3 different EoS for 15-parameter NSBH runs for ECC detector
+configuration.</em></p>
+
+<h3 id="eos-models-comparison">EOS Models Comparison</h3>
+
+<p>We compared multiple EoS models, including <strong>APR4</strong>, <strong>SLy</strong>, and <strong>DD2</strong>, and assessed how they affect the tidal deformability and other neutron star properties.</p>
+
+<p><img src="/assets/images/research/pe/evidence_distribution_ECC-APR4.png" alt="EOS Models Comparison" style="width:800px;height:auto" /></p>
+
+<p><em>Figure: Evidence Distribution of 30 random nearly symmetric simulated events (\(q \geq 0.6\)). The distribution is shown for APR4 as injected EoS and ECC as the detector configuration.</em></p>
+
+<hr />
+
+<h3 id="computational-challenges">Computational Challenges</h3>
+
+<p>The primary computational challenge was the high dimensionality of the parameter space. We used the <strong>Dynesty</strong> sampler to efficiently explore the space and accurately estimate the posterior distributions.</p>
+
+<hr />
+
+<h2 id="applications-and-implications">Applications and Implications</h2>
+
+<p>This study’s findings have important implications for <strong>gravitational wave astronomy</strong>:</p>
+<ul>
+  <li><strong>EoS Constraints</strong>: The results help refine the neutron star EoS and provide a better understanding of their internal structure.</li>
+  <li><strong>Distinguishing NSBH and BNS Mergers</strong>: The effective tidal deformability \(\Lambda_{\text{eff}}\) serves as a distinguishing feature between these two types of mergers.</li>
+</ul>
+
+<hr />
+
+<h2 id="full-report">Full Report</h2>
+
+<p>📄 <a href="/assets/research/Master_Thesis_Report.pdf">Download the full research report (PDF)</a></p>
+<ul>
+  <li>Further analysis have been completed and the results will be shown in the paper (which is in the process of preparation).</li>
+</ul>
+
+<hr />
+
+<h2 id="publications">Publications</h2>
+
+<p><strong>“Constraining the Equation of State of Neutron Stars using NSBH mergers”</strong><br />
+<em>V. Dubey et al.</em>, (2025) - <em>In Preparation</em></p>
+
+<hr />
+
+<p>“The violent universe becomes comprehensible through careful simulation and patient analysis.”</p>

@@ -1,11 +1,15 @@
 ---
+title: "Constraining Equation of State of Neutron Star using Neutron Star-Black Hole Mergers"
 layout: post
-title: "Constraining the Equation of State of Neutron Stars"
-date: 2025-06-10
-status: "Completed"
-duration: "2023-2024"
-collaborators: "Dr. Rahul Kashyap, Yugesh Bhoge, Ish Gupta"
+date: 2026-08-31
+status: "Preprint on arXiv"
+duration: "2024-2026"
+collaborators: "Rahul Kashyap, Yugesh Bhoge"
 ---
+
+> **Paper:** [arXiv:2608.30995](https://arxiv.org/abs/2608.30995)
+
+This work started as my M.Sc. project at IIT Bombay and later continued as a research project on using gravitational-wave observations of neutron star-black hole (NSBH) mergers to constrain the equation of state of neutron stars.
 
 ## Overview
 
@@ -89,6 +93,23 @@ We compared multiple EoS models, including **APR4**, **SLy**, and **DD2**, and a
 
 ---
 
+## What about real gravitational-wave events?
+
+We also applied the analysis to publicly available posterior samples
+from three NSBH events:
+
+- GW200105
+- GW200115
+- GW230529
+
+For these events, PP2 received the largest support for GW200105 and
+GW200115, while H4 was preferred for GW230529. However, with only
+three events and the uncertainties associated with current-generation
+detectors, these results are not strong enough to claim a particular
+EOS as the true one.
+
+---
+
 ### Computational Challenges
 
 The primary computational challenge was the high dimensionality of the parameter space. We used the **Dynesty** sampler to efficiently explore the space and accurately estimate the posterior distributions.
@@ -103,17 +124,16 @@ This study's findings have important implications for **gravitational wave astro
 
 ---
 
-## Full Report
+## Paper
 
-📄 [Download the full research report (PDF)](/assets/research/Master_Thesis_Report.pdf)
-- Further analysis have been completed and the results will be shown in the paper (which is in the process of preparation).
+The full paper is available on arXiv:
 
----
+📄 **[Read the paper on arXiv](https://arxiv.org/abs/2608.30995)**
 
-## Publications
-
-**"Constraining the Equation of State of Neutron Stars using NSBH mergers"**  
-*V. Dubey et al.*, (2025) - *In Preparation*
+**V. Dubey, R. Kashyap & Y. Bhoge**  
+*Constraining equation of state of neutron star using neutron
+star-black hole mergers*  
+arXiv:2608.30995 (2026)
 
 ---
 

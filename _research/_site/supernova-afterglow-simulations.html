@@ -1,0 +1,95 @@
+<p>Gamma-Ray Bursts (GRBs) are among the most luminous explosions in the universe. They originate from catastrophic events such as massive stellar collapses or compact-object mergers, and were first discovered serendipitously by the Vela satellites in 1967. The afterglow emission that follows a GRB provides valuable information about the physics of ultra-relativistic jets and shock waves. Studying GRB afterglows is scientifically valuable: it sheds light on high-energy processes not reproducible on Earth, constrains models of stellar evolution and cosmic expansion, and is linked to gravitational wave sources. Despite their distance and high energies, GRBs pose no threat to Earth, and their study enriches our understanding of the cosmos.</p>
+
+<h2 id="scientific-motivation">Scientific Motivation</h2>
+<p>The key reasons to simulate GRB afterglows include:</p>
+<ul>
+  <li><strong>Ultra-relativistic jet physics:</strong> Investigate shock propagation and jet interaction with the external medium.</li>
+  <li><strong>Astrophysical environments:</strong> Constrain models of massive star collapse and neutron star mergers.</li>
+  <li><strong>Cosmology and evolution:</strong> Use GRBs as probes of the early universe and cosmic expansion.</li>
+  <li><strong>Multi-messenger astronomy:</strong> Relate GRB jets to gravitational wave events from compact mergers.</li>
+</ul>
+
+<h2 id="simulation-framework">Simulation Framework</h2>
+
+<h3 id="hydrodynamic-code--visualization-software">Hydrodynamic Code &amp; Visualization Software</h3>
+<p>We use state-of-the-art computational fluid dynamics codes:</p>
+<ul>
+  <li><strong>PLUTO</strong>: Modular code for computational astrophysics</li>
+  <li><strong>Custom Solvers</strong>: Specialized Riemann solvers for shock physics</li>
+  <li><strong>VisIt</strong>: Open Source, interactive, scalable, visualization, animation and analysis tool for large datasets</li>
+</ul>
+
+<h3 id="setup">Setup</h3>
+<p>We used the PLUTO code configured for special relativistic hydrodynamics in spherical coordinates. The computational grid is two-dimensional (radius <em>r</em> and polar angle <em>θ</em>) with <em>r</em> ∈ [1,1000] and <em>θ</em> ∈ [0,π/2]. The system is axisymmetric about the polar axis and symmetric about the equatorial plane, effectively modeling a conical jet slice. The simulation runs up to <em>t</em> = 10<sup>4</sup> (dimensionless units), saving outputs every Δ<em>t</em> = 100 (100 total snapshots). At <em>r</em> = 1 we impose a time-dependent jet inflow boundary (jet “nozzle”), and at the outer radius we use an outflow boundary. Reflecting boundaries are applied at θ = 0 and θ = π/2 to enforce symmetry.</p>
+
+<p>Initial conditions include a relativistic jet region between <em>r</em> = 50 and <em>r</em> = 100 with a higher density and velocity than the surrounding medium. Specifically, the jet density is set to twice the ambient (ejecta) density, with a radial velocity <em>v</em> ≈ 0.1c and pressure <em>p</em> = 10<sup>-4</sup> of the jet pressure in this region. The ambient medium (ejecta) is initially at rest and denser, representing the interstellar environment. Two cases are simulated: a fast jet with Lorentz factor γ ≈ 50 and a slower jet with γ = 20. The table below summarizes the key parameters.</p>
+
+<ul>
+  <li><strong>Geometry:</strong> 2D spherical (r,θ), axisymmetric (no φ-dependence).</li>
+  <li><strong>Grid Range:</strong> r = 1 to 1000, θ = 0 to π/2.</li>
+  <li><strong>Time Domain:</strong> t<sub>max</sub> = 10<sup>4</sup> with Δt = 100 (100 outputs).</li>
+  <li><strong>Jet Region:</strong> 50 &lt; r &lt; 100; density = 2 × ambient, v = 0.1c, p = 10<sup>-4</sup> (jet).</li>
+  <li><strong>Lorentz Factors:</strong> γ ≈ 50 (fast case) and γ = 20 (slow case).</li>
+</ul>
+
+<p><img src="/assets/images/research/afterglow/Sedov%20model.png" alt="Initial density and pressure profiles for the GRB jet simulation (fast jet, γ ≈ 50)." style="max-width:70%;height:auto;display:block;margin:0.5rem auto;" /></p>
+
+<h2 id="main-results">Main Results</h2>
+
+<p>The simulations reveal a dynamic interaction between the relativistic jet and the external medium. A strong forward shock propagates into the ambient ejecta, while a reverse shock travels back into the jet material. The jet drives a hot, over-pressured cocoon around the propagation axis. The following figures illustrate the time evolution of these quantities.</p>
+
+<p><img src="/assets/images/research/afterglow//beta=0.9998 evolutions.png" alt="Evolution of density in the relativistic jet and ambient medium (fast jet case, γ=50)." style="max-width:70%;height:auto;display:block;margin:0.5rem auto;" />
+<em>Figure: Density snapshots (normalized) at times t = 100, 1000, 5000, 8000, 10000 for the fast jet (γ=50). A clear forward shock and cocoon are visible.</em></p>
+
+<p>In the fast jet case (γ ≈ 50), the maximum velocity approaches the speed of light. The shear at the jet boundary produces Kelvin–Helmholtz instabilities, evident as wavy structures along the interface. In the slower jet case (γ = 20), the jet advances more slowly and the resulting cocoon is broader and less collimated. The slower jet produces a weaker forward shock; internal shocks are more pronounced.</p>
+
+<p><img src="/assets/images/research/afterglow//gamma=20 evolutions.png" alt="Evolution of Density, Pressure and Velocity for slow jets γ=20." style="max-width:70%;height:auto;display:block;margin:0.5rem auto;" /><br />
+<em>Figure: The slow jet yields a weaker shock and more diffuse cocoon.</em></p>
+
+<video width="640" height="480" controls="">
+  <source src="/assets/images/research/afterglow/beta=0.9998_Density_Corrected.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+
+<p><em>Video: Animation of the GRB afterglow simulation.</em></p>
+
+<h2 id="computational-challenges">Computational Challenges</h2>
+
+<p>This project pushes the boundaries of computational astrophysics:</p>
+<ul>
+  <li><strong>Resolution</strong>: Simulations with up to 10<sup>9</sup> computational cells</li>
+  <li><strong>Timesteps</strong>: Following evolution for 10,000+ years</li>
+  <li><strong>Physics</strong>: Coupling hydrodynamics, radiation, and magnetic fields</li>
+</ul>
+
+<h2 id="applications">Applications</h2>
+
+<h3 id="observational-predictions">Observational Predictions</h3>
+<ul>
+  <li>X-ray emission profiles for comparison with Chandra observations</li>
+  <li>Radio synchrotron emission from accelerated particles</li>
+  <li>Infrared dust emission from processed materials</li>
+</ul>
+
+<h3 id="theoretical-insights">Theoretical Insights</h3>
+<ul>
+  <li>Understanding shock acceleration mechanisms</li>
+  <li>Quantifying element mixing in ejecta</li>
+  <li>Predicting long-term remnant structure</li>
+</ul>
+
+<h2 id="future-directions">Future Directions</h2>
+
+<ul>
+  <li>Extension to Type Ia supernova explosions</li>
+  <li>3D simulations with full MHD physics</li>
+  <li>Integration with stellar evolution codes</li>
+</ul>
+
+<h2 id="full-report">Full Report</h2>
+
+<p>📄 <strong><a href="/assets/research/Supernova_afterglow_simulations_report.pdf">Download Complete Research Report (PDF)</a></strong></p>
+
+<hr />
+
+<p><em>“The violent universe becomes comprehensible through careful simulation and patient analysis.”</em></p>
