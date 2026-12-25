@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- include header.html -%}
+
+<!-- Main -->
+<div id="main">
+	<article class="shade-two">
+	  <div class="container">
+			<header>
+				<h2>{{- page.title -}}</h2>
+				<p>
+					{%- if page.chapter -%}{{- page.chapter -}} chapter{%- endif -%}
+					{%- if page.when -%} &middot; {{- page.when -}}{%- endif -%}
+				</p>
+			</header>
+
+			{{- content -}}
+
+			{%- if page.photos -%}
+			<div class="row">
+				{%- for photo in page.photos -%}
+				<div class="4u 12u$(mobile)">
+					<div class="item">
+						<a href="{{ 'assets/images/treks/' | append: page.chapter | downcase | append: '/' | append: photo | relative_url }}" class="image fit">
+							<img src="{{ 'assets/images/treks/' | append: page.chapter | downcase | append: '/' | append: photo | relative_url }}" alt="{{ page.title }}" loading="lazy" />
+						</a>
+					</div>
+				</div>
+				{%- endfor -%}
+			</div>
+			{%- endif -%}
+
+			<p><a href="{{ '/treks.html' | relative_url }}">&larr; Back to all treks</a></p>
+	  </div>
+	</article>
+</div>
