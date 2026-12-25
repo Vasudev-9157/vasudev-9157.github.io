@@ -1,0 +1,33 @@
+---
+title: Treks
+layout: page
+icon: fa-mountain
+order: 4
+published: false   # change to true when photos and notes are added
+# For each trek: add photos to assets/images/treks/ and list their file names.
+treks:
+  - name: Madhugiri (overnight to sunrise)
+    when: ADD DATE
+    story: ADD a few lines.
+    photos: []   # e.g. [madhugiri-1.jpg, madhugiri-2.jpg]
+  - name: Savandurga (overnight to sunrise)
+    when: ADD DATE
+    story: ADD a few lines.
+    photos: []
+  - name: Sunrise treks near Pune
+    when: ADD DATES
+    story: ADD which hills, and a few lines.
+    photos: []
+---
+{% for trek in page.treks %}
+<h3>{{ trek.name }}</h3>
+<p><em>{{ trek.when }}</em></p>
+<p>{{ trek.story }}</p>
+<div class="row">
+  {% for photo in trek.photos %}
+  <div class="4u 12u$(mobile)">
+    <a class="image fit" href="{{ 'assets/images/treks/' | append: photo | relative_url }}"><img src="{{ 'assets/images/treks/' | append: photo | relative_url }}" alt="{{ trek.name }}" loading="lazy" /></a>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
