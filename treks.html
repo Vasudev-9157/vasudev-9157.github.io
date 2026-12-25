@@ -3,31 +3,36 @@ title: Treks
 layout: page
 icon: fa-mountain
 order: 4
-published: true   # change to true when photos and notes are added
-# For each trek: add photos to assets/images/treks/ and list their file names.
-treks:
-  - name: Madhugiri (overnight to sunrise)
-    when: ADD DATE
-    story: ADD a few lines.
-    photos: []   # e.g. [madhugiri-1.jpg, madhugiri-2.jpg]
-  - name: Savandurga (overnight to sunrise)
-    when: ADD DATE
-    story: ADD a few lines.
-    photos: []
-  - name: Sunrise treks near Pune
-    when: ADD DATES
-    story: ADD which hills, and a few lines.
-    photos: []
+published: false   # change to true once your trek pages are filled in and ready
 ---
-{% for trek in page.treks %}
-<h3>{{ trek.name }}</h3>
-<p><em>{{ trek.when }}</em></p>
-<p>{{ trek.story }}</p>
+
+<p>Overnight treks, sunrise hikes, and the occasional boat ride to go see the sky.</p>
+
+{%- assign _treks = site.treks | where_exp: "t", "t.published != false" | sort: 'date' -%}
+{%- assign _chapters = _treks | map: 'chapter' | uniq -%}
+
+{%- for _chapter in _chapters -%}
+{%- assign _chapter_treks = _treks | where: 'chapter', _chapter -%}
+<h3>{{ _chapter }} chapter</h3>
 <div class="row">
-  {% for photo in trek.photos %}
-  <div class="4u 12u$(mobile)">
-    <a class="image fit" href="{{ 'assets/images/treks/' | append: photo | relative_url }}"><img src="{{ 'assets/images/treks/' | append: photo | relative_url }}" alt="{{ trek.name }}" loading="lazy" /></a>
-  </div>
-  {% endfor %}
+	{%- for _trek in _chapter_treks -%}
+	<div class="4u 12u$(mobile)">
+		<div class="item">
+			<a href="{{ _trek.url | relative_url }}" class="image fit">
+				{%- if _trek.photos and _trek.photos.size > 0 -%}
+				<img src="{{ 'assets/images/treks/' | append: _trek.chapter | downcase | append: '/' | append: _trek.photos.first | relative_url }}" alt="{{ _trek.title }}" loading="lazy" />
+				{%- endif -%}
+			</a>
+			<header>
+				<h3><a href="{{ _trek.url | relative_url }}">{{ _trek.title }}</a></h3>
+				<p>{{ _trek.when }}</p>
+			</header>
+		</div>
+	</div>
+	{%- endfor -%}
 </div>
-{% endfor %}
+{%- endfor -%}
+
+{%- if _treks.size == 0 -%}
+<p><em>No treks published yet.</em></p>
+{%- endif -%}
