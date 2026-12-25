@@ -3,8 +3,8 @@ title: TIKONA FORT
 layout: trek
 chapter: Pune
 when: ADD DATE
-date: 2026-01-03
-published: false
+date: 2026-11-14
+published: true
 photos: []   # files go in assets/images/treks/pune/
 ---
 

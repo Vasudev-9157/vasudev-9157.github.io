@@ -1,10 +1,10 @@
 ---
-title: Savandurga (overnight to sunrise)
+title: Savandurga
 layout: trek
 chapter: Bangalore
 when: ADD DATE
-date: 2026-01-02
-published: false
+date: 2026-05-02
+published: true
 photos: []   # files go in assets/images/treks/bangalore/
 ---
 
